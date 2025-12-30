@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharmi | Lokkhi Bou 🪔</title>
+
+<style>
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(120deg,#fbc2eb,#a6c1ee);
+  color:#333;
+  text-align:center;
+  overflow-x:hidden;
+}
+.header{
+  padding:40px 20px 20px;
+}
+.profile{
+  width:140px;height:140px;border-radius:50%;
+  object-fit:cover;border:4px solid #fff;
+  box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+.header h1{margin:15px 0 5px;}
+.header p{opacity:.8}
+
+/* Glass Card */
+.card{
+  width:90%;max-width:380px;
+  margin:18px auto;padding:22px;
+  border-radius:24px;
+  background:rgba(255,255,255,.35);
+  backdrop-filter:blur(12px);
+  box-shadow:0 20px 40px rgba(0,0,0,.15);
+  animation:fadeUp .9s ease both;
+}
+.card h2{margin-top:0;color:#6a1b9a;}
+
+.list{list-style:none;padding:0;}
+.list li{
+  background:rgba(255,255,255,.75);
+  margin:8px 0;padding:12px;
+  border-radius:16px;font-size:15px;
+}
+
+/* Funny / Love text */
+.funny{
+  font-size:18px;
+  margin:20px;
+  min-height:52px;
+}
+
+/* Buttons */
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+button{
+  padding:10px 18px;
+  border:none;border-radius:20px;
+  background:#6a1b9a;color:#fff;
+  font-size:14px;cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 20px rgba(0,0,0,.2);
+}
+
+/* Contact */
+input,textarea{
+  width:100%;padding:10px;
+  margin:6px 0;border-radius:12px;
+  border:none;outline:none;
+}
+
+/* Footer */
+footer{
+  margin:30px 0 20px;
+  font-size:13px;opacity:.7;
+}
+
+/* Floating heart */
+.heart{
+  position:fixed;
+  font-size:22px;
+  animation:floatUp 1.5s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes floatUp{
+  to{transform:translateY(-120px);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <img src="WhatsApp Image 2025-12-30 at 10.25.53 PM.jpeg" class="profile">
+  <h1>🪔 Sharmi</h1>
+  <p>Lokkhi Bou • Queen of Home • Heart of Partha ❤️</p>
+</div>
+
+<div class="card">
+  <h2>About Me</h2>
+  <p>
+    I am a proud Lokkhi Bou 🪔 <br>
+    I believe love, patience, and care turn a house into a home.
+    My happiness comes from seeing Partha smile.
+  </p>
+</div>
+
+<div class="card">
+  <h2>How I Love & Care for Partha ❤️</h2>
+  <ul class="list">
+    <li>☕ Makes sure Partha never skips tea</li>
+    <li>🍽️ Cooks with love, not recipes</li>
+    <li>🧠 Understands his silence better than his words</li>
+    <li>💬 Listens even when he says “nothing”</li>
+    <li>🤍 Stays calm when he is stressed</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>Why Partha Is Special 💫</h2>
+  <ul class="list">
+    <li>😊 Makes me laugh without trying</li>
+    <li>🛡️ Protects me like his greatest treasure</li>
+    <li>💪 Strong outside, soft inside</li>
+    <li>❤️ Loves me in my silence and noise</li>
+  </ul>
+</div>
+
+<div class="funny" id="funnyText">
+  😄 “Loving Partha is my favorite full-time job.”
+</div>
+
+<div class="actions">
+  <button onclick="loveLine()">Love Line ❤️</button>
+  <button onclick="careLine()">Care Mode 🤍</button>
+  <button onclick="funnyLine()">Funny 😆</button>
+</div>
+
+<div class="card">
+  <h2>Contact</h2>
+  <input placeholder="Your Name">
+  <input placeholder="Phone Number">
+  <textarea placeholder="Your Message"></textarea>
+  <button onclick="send()">Send Love 💌</button>
+  <p id="msg"></p>
+</div>
+
+<footer>
+  Made with ❤️ by Partha — because loving her is easy
+</footer>
+
+<script>
+const loveLines=[
+  "❤️ Partha is not my habit, he is my choice.",
+  "🪔 Loving Partha feels like home.",
+  "😍 Every smile of his is my peace.",
+  "💫 My heart knows his name by default."
+];
+
+const careLines=[
+  "🤍 I care for Partha even when he forgets to care for himself.",
+  "☕ Tea first, worries later.",
+  "🧠 His stress is my responsibility.",
+  "🛌 Sleep well, I am here."
+];
+
+const funnyLines=[
+  "😆 Calm wife, confused husband!",
+  "😂 I act calm… but I notice everything.",
+  "😜 Boss at home, angel outside.",
+  "😇 Love with strict supervision."
+];
+
+function loveLine(){
+  funnyText.innerText=loveLines[Math.floor(Math.random()*loveLines.length)];
+}
+function careLine(){
+  funnyText.innerText=careLines[Math.floor(Math.random()*careLines.length)];
+}
+function funnyLine(){
+  funnyText.innerText=funnyLines[Math.floor(Math.random()*funnyLines.length)];
+}
+
+function send(){
+  msg.innerText="🥰 Message sent successfully!";
+  msg.style.color="green";
+}
+
+/* Floating hearts on tap */
+document.addEventListener("click",e=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="❤️";
+  h.style.left=e.clientX+"px";
+  h.style.top=e.clientY+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),1500);
+});
+</script>
+
+</body>
+</html>
